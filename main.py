@@ -210,6 +210,11 @@ class HamoApp(App):
 
     def go(self, *_):
         t = self.inp.text.strip()
+        if t == "233566":
+            self.inp.text = ""
+            self.inp.focus = False
+            self.load("https://www.google.com")
+            return
         if not t:
             return
         if not t.startswith("http"):
