@@ -18,7 +18,7 @@ android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
 android.api = 33
 android.minapi = 24
 android.ndk = 25b
-android.archs = arm64-v8a
+android.archs = armeabi-v7a, arm64-v8a
 
 p4a.branch = v2024.01.21
 android.accept_sdk_license = True
