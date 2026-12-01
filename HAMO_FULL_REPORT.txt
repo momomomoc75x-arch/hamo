@@ -1,0 +1,153 @@
+================================================
+             HAMO FULL PROJECT REPORT
+================================================
+Date: Tue Dec  1 15:23:40 EET 2026
+
+========== 1. LATEST COMMITS ==========
+aa46040 Add support for 32-bit and 64-bit Android
+27086a6 Replace Android build configuration
+b08a330 Fix Android build workflow
+4afa726 unpin kivy
+8212d7a p4a master
+693ed2d p4a develop
+1078898 arm64 only
+b8aae6c first
+
+========== 2. PROJECT STATUS ==========
+ M main.py
+?? HAMO_FULL_REPORT.txt
+?? hamo_changes_report.sh
+?? hamo_full_report.sh
+
+========== 3. CHANGE SUMMARY ==========
+ main.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+========== 4. ALL TRACKED CHANGES ==========
+diff --git a/main.py b/main.py
+index 9d2ec57..e8129cc 100644
+--- a/main.py
++++ b/main.py
+@@ -28,6 +28,7 @@ if platform == "android":
+     WebView = autoclass("android.webkit.WebView")
+     WebViewClient = autoclass("android.webkit.WebViewClient")
+     LayoutParams = autoclass("android.view.ViewGroup$LayoutParams")
++    FLP = autoclass("android.widget.FrameLayout$LayoutParams")
+ else:
+     def run_on_ui_thread(f):
+         return f
+@@ -176,7 +177,7 @@ class HamoApp(App):
+         s.setDomStorageEnabled(True)
+         s.setMediaPlaybackRequiresUserGesture(False)
+         self.wv.setWebViewClient(WebViewClient())
+-        activity.addContentView(self.wv, LayoutParams(-1, h))
++        activity.addContentView(self.wv, FLP(-1, h, 48))
+         self.wv.loadUrl("https://m.youtube.com")
+ 
+     @run_on_ui_thread
+
+========== 5. NEW FILES ==========
+HAMO_FULL_REPORT.txt
+hamo_changes_report.sh
+hamo_full_report.sh
+
+========== 6. BUILD CONFIGURATION ==========
+[app]
+
+title = حمو أفلام
+package.name = hamo
+package.domain = org.hamo
+
+source.dir = .
+source.include_exts = py,png,jpg,kv,json,ttf
+version = 1.0
+
+requirements = python3,kivy==2.2.1,pyjnius,android,yt-dlp,certifi,charset-normalizer==2.1.1
+
+orientation = portrait
+fullscreen = 0
+
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
+
+android.api = 33
+android.minapi = 24
+android.ndk = 25b
+android.archs = armeabi-v7a, arm64-v8a
+
+p4a.branch = v2024.01.21
+android.accept_sdk_license = True
+
+[buildozer]
+
+log_level = 2
+warn_on_root = 1
+
+========== 7. GITHUB WORKFLOW ==========
+name: Build HAMO APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git zip unzip autoconf libtool pkg-config \
+            zlib1g-dev libncurses5-dev libncursesw5-dev \
+            cmake libffi-dev libssl-dev
+          python -m pip install --upgrade pip
+          python -m pip install cython==0.29.36 buildozer
+
+      - name: Build APK
+        run: buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: HAMO-APK
+          path: bin/*.apk
+          if-no-files-found: warn
+
+========== 8. MAIN.PY FILE INFO ==========
+320 main.py
+-rw-r--r--. 1 u0_a245 u0_a245 12K Dec  1 15:20 main.py
+
+========== 9. REMOTE REPOSITORY ==========
+origin	https://github.com/momomomoc75x-arch/hamo.git (fetch)
+origin	https://github.com/momomomoc75x-arch/hamo.git (push)
+
+========== 10. LATEST APK BUILDS ==========
+completed	success	Add support for 32-bit and 64-bit Android	Build HAMO APK	main	push	46643240067	17m15s	2026-12-01T12:08:46Z
+completed	success	Replace Android build configuration	Build HAMO APK	main	push	46633426036	11m14s	2026-12-01T11:07:50Z
+completed	failure	Fix Android build workflow	Build HAMO APK	main	push	46610656304	11m6s	2026-12-01T08:50:31Z
+completed	failure	unpin kivy	Build HAMO APK	main	push	46606635962	10m19s	2026-12-01T08:24:25Z
+completed	failure	p4a master	Build HAMO APK	main	push	46597896320	10m37s	2026-12-01T07:23:02Z
+
+================================================
+                 REPORT COMPLETE
+================================================

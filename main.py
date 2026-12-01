@@ -28,6 +28,7 @@ if platform == "android":
     WebView = autoclass("android.webkit.WebView")
     WebViewClient = autoclass("android.webkit.WebViewClient")
     LayoutParams = autoclass("android.view.ViewGroup$LayoutParams")
+    FLP = autoclass("android.widget.FrameLayout$LayoutParams")
 else:
     def run_on_ui_thread(f):
         return f
@@ -176,7 +177,7 @@ class HamoApp(App):
         s.setDomStorageEnabled(True)
         s.setMediaPlaybackRequiresUserGesture(False)
         self.wv.setWebViewClient(WebViewClient())
-        activity.addContentView(self.wv, LayoutParams(-1, h))
+        activity.addContentView(self.wv, FLP(-1, h, 48))
         self.wv.loadUrl("https://m.youtube.com")
 
     @run_on_ui_thread

@@ -8,7 +8,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,json,ttf
 version = 1.0
 
-requirements = python3,kivy==2.2.1,pyjnius,android,yt-dlp,certifi,charset-normalizer==2.1.1
+requirements = python3,kivy==2.2.1,pyjnius,android,yt-dlp,certifi,charset-normalizer==2.1.1,arabic-reshaper,python-bidi
 
 orientation = portrait
 fullscreen = 0
